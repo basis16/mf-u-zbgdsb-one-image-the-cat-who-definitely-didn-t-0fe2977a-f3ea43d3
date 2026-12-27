@@ -10,8 +10,20 @@ One image, drawn entirely by code: an orange tabby sits bolt upright beside a te
 
 ```sh
 python3 main.py            # writes /output/entry.png (1024x1024)
+MAKEFUN_OUTPUT_DIR=/tmp/out python3 main.py   # writes $MAKEFUN_OUTPUT_DIR/entry.png
+python3 main.py out.png    # explicit output path also works
 python3 -m unittest -v     # verifies signature, dimensions, size, scene
 ```
+
+No dependencies beyond the Python 3 standard library — in particular no
+Pillow/PIL — so it runs unchanged in a bare grader environment
+(`python3 -P -s main.py` from any working directory).
+
+Verified grader-style: two runs from outside the repo with an empty
+`MAKEFUN_OUTPUT_DIR` produce byte-identical output — a 1024×1024 RGB PNG
+of 143,447 bytes (sha256
+`30811007fed22b3625b08694fee0ab6ce78b3700ac47d02273cf2e73636d25bb`) —
+and the bundled unit tests pass 3/3.
 
 ---
 

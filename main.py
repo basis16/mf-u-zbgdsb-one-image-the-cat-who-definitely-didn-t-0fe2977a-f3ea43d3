@@ -499,7 +499,12 @@ def encode_png(canvas):
 
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
-    out = argv[0] if argv else "/output/entry.png"
+    if argv:
+        out = argv[0]
+    elif os.environ.get("MAKEFUN_OUTPUT_DIR"):
+        out = os.path.join(os.environ["MAKEFUN_OUTPUT_DIR"], "entry.png")
+    else:
+        out = "/output/entry.png"
     data = encode_png(render())
     parent = os.path.dirname(os.path.abspath(out))
     os.makedirs(parent, exist_ok=True)
